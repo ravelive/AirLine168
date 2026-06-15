@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AirLine168 台灣機票比價</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Taiwan-first flight search</p>
+        <h1>用合法 API 統一查詢即期與遠期機票</h1>
+        <p class="hero-copy">先從 Amadeus 測試環境開始，逐步加入 Duffel、Kiwi/Tequila 與更多合規供應商。所有結果會被轉成 AirLine168 的統一格式，方便比較價格、航司、轉機與時間。</p>
+      </section>
+
+      <section class="card search-card" aria-labelledby="search-title">
+        <div class="section-heading">
+          <p class="eyebrow">Search</p>
+          <h2 id="search-title">機票查詢</h2>
+        </div>
+
+        <form id="search-form" class="search-form">
+          <label>
+            <span>出發地</span>
+            <input name="origin" value="TPE" maxlength="3" autocomplete="off" required>
+          </label>
+          <label>
+            <span>目的地</span>
+            <input name="destination" value="NRT" maxlength="3" autocomplete="off" required>
+          </label>
+          <label>
+            <span>出發日期</span>
+            <input name="departureDate" type="date" required>
+          </label>
+          <label>
+            <span>回程日期</span>
+            <input name="returnDate" type="date">
+          </label>
+          <label>
+            <span>成人</span>
+            <input name="adults" type="number" min="1" value="1" required>
+          </label>
+          <label>
+            <span>兒童</span>
+            <input name="children" type="number" min="0" value="0">
+          </label>
+          <label>
+            <span>艙等</span>
+            <select name="cabin">
+              <option value="ECONOMY">經濟艙</option>
+              <option value="PREMIUM_ECONOMY">豪華經濟艙</option>
+              <option value="BUSINESS">商務艙</option>
+              <option value="FIRST">頭等艙</option>
+            </select>
+          </label>
+          <label>
+            <span>幣別</span>
+            <input name="currency" value="TWD" maxlength="3" required>
+          </label>
+          <button type="submit">查詢票價</button>
+        </form>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <div class="section-heading results-heading">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2>比價結果</h2>
+          </div>
+          <span id="status" class="status">尚未查詢</span>
+        </div>
+        <div id="errors" class="errors" hidden></div>
+        <div id="results" class="results empty">輸入航線後開始查詢。若尚未設定 API credentials，這裡會顯示 provider 錯誤。</div>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
